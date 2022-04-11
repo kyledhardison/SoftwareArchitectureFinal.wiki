@@ -23,11 +23,22 @@ All translation data should be stored within the Localize module prior to buildi
 ## Localize API
 The Localize module will present a number of functions:
 * extern JOURNALING_API bool InitializeLocalize();
+    * Create the Localize Singleton, initialize translation
 * extern JOURNALING_API bool UnnitializeLocalize();
+    * Destroy the Localize Singleton
 * extern JOURNALING_API Localize* GetInstance();
+    * Get the Singleton
 * extern JOURNALING_API bool SetLocale(std::string locale);
+    * Set the locale dynamically. 
+    * Return True if successful, False if not
 * extern JOURNALING_API std::string GetLocale();
-* extern JOURNALING_API string Translate(std::string str);
-* extern JOURNALING_API string TranslateLocale(std::string str, std::string locale);
+    * Return the currently set locale
+* extern JOURNALING_API bool Translate(std::string* str);
+    * Translate str in place
+    * Return True if translation was successful, False if not
+* extern JOURNALING_API bool TranslateLocale(std::string* str, std::string locale);
+    * Translate str in place to the locale specified by locale
+    * Return True if translation was successful, False if not
+    * Note: This does NOT persistently set the locale, it is a one-off translation
 
 
