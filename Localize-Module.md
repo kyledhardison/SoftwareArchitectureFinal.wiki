@@ -42,5 +42,5 @@ The Localize module will present a number of functions:
     * Note: This does NOT persistently set the locale, it is a one-off translation
 
 ## UML Diagram
-
+An example diagram covering initialization, uninitialization, and how a normal module would use Localize:
 ![](https://github.com/kyledhardison/SoftwareArchitectureFinal/blob/main/UML/Localize.png)
