@@ -4,12 +4,30 @@ Kyle Hardison & John Brown
 
 # Localize Module Design Document
 
-The Localize Module's goal is to allow a developer to translate strings without having to deal with all of the code overhead associated with the boost library. The Localize Module should be initialized alongside the Core, and it will present one object which all of a given application will use for its translations. 
+The Localize Module's goal is to allow a developer to translate strings without having to deal with all of the code overhead associated with the boost library. 
+
+## Localize Overview
+
+Localize provides a layer of abstraction for handling string localization. Rather than having to track strings and locale status across an entire application with many calls to the boost locale library, these settings can be handled persistently with few calls to Localize.
+
+Localize should be initialized and uninitialized by the Core. During initialization, it creates a singleton which all future calls to the module will interact with. 
+
+All translation data should be stored within the Localize module prior to building. This provides a convenient place to seek out translation data, and prevents redundancy in the case of several modules using the same strings.
 
 ## Localize Features
 * Take string arguments from other locations, and translate them to the chosen language.
 * Allow the selection of translation languages at runtime.
-* Allow translations to arbitrary languages to occur, regardless of current language selection.
+* Allow 'one-off' translations to arbitrary languages to occur, regardless of current language selection.
+* Allow the user to get and set the locale dynamically at runtime
 
 ## Localize API
 The Localize module will present a number of functions:
+* extern JOURNALING_API bool InitializeLocalize();
+* extern JOURNALING_API bool UnnitializeLocalize();
+* extern JOURNALING_API Localize* GetInstance();
+* extern JOURNALING_API bool SetLocale(std::string locale);
+* extern JOURNALING_API std::string GetLocale();
+* extern JOURNALING_API string Translate(std::string str);
+* extern JOURNALING_API string TranslateLocale(std::string str, std::string locale);
+
+
