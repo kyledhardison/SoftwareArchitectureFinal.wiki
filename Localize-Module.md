@@ -27,7 +27,7 @@ The Localize module will present a number of functions:
 * extern JOURNALING_API bool UnnitializeLocalize();
     * Destroy the Localize Singleton
 * extern JOURNALING_API Localize* GetInstance();
-    * Get the Singleton
+    * Return the Singleton, or NULL if no singleton exists
 * extern JOURNALING_API bool SetLocale(std::string locale);
     * Set the locale dynamically. 
     * Return True if successful, False if not
@@ -41,4 +41,6 @@ The Localize module will present a number of functions:
     * Return True if translation was successful, False if not
     * Note: This does NOT persistently set the locale, it is a one-off translation
 
+## UML Diagram
 
+![](https://github.com/kyledhardison/SoftwareArchitectureFinal/blob/main/UML/Localize.png)
